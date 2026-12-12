@@ -1,0 +1,36 @@
+{
+  "CVE-2024-3094": {
+    "severity": "Critical",
+    "vendor": "XZ Utils",
+    "description": "Supply chain backdoor vulnerability affecting XZ Utils.",
+    "recommendation": "Update affected versions and investigate compromise indicators."
+  },
+
+  "CVE-2024-3400": {
+    "severity": "Critical",
+    "vendor": "Palo Alto Networks",
+    "description": "Command injection vulnerability in PAN-OS.",
+    "recommendation": "Apply vendor patches immediately."
+  },
+
+  "CVE-2024-6387": {
+    "severity": "Critical",
+    "vendor": "OpenSSH",
+    "description": "Remote code execution vulnerability affecting OpenSSH.",
+    "recommendation": "Upgrade to a patched OpenSSH version."
+  },
+
+  "CVE-2023-4863": {
+    "severity": "High",
+    "vendor": "Google Chrome",
+    "description": "Heap buffer overflow vulnerability in WebP image processing.",
+    "recommendation": "Update browsers and affected software."
+  },
+
+  "CVE-2021-44228": {
+    "severity": "Critical",
+    "vendor": "Apache Log4j",
+    "description": "Remote code execution vulnerability known as Log4Shell.",
+    "recommendation": "Upgrade Log4j and review systems for compromise."
+  }
+}
