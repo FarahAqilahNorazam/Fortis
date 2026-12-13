@@ -121,8 +121,9 @@ python -m server.app --port 8757     # same UI at http://127.0.0.1:8757
 
 ## What this is / isn't
 
-- IS: a document- and config-review advisor that maps findings to
-  recognized frameworks and produces consultant-style deliverables.
+- IS: a document-, config-, and SOC-triage advisor that maps findings to
+  recognized frameworks, enriches CVEs deterministically, and produces
+  consultant-style deliverables.
 - ISN'T: a malware sandbox, network scanner, or PCAP deep-inspection tool.
   The persona says so if asked.
 
