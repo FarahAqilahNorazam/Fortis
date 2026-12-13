@@ -13,6 +13,11 @@ No Docker. No cloud APIs. One script, one window. All data stays on the
 machine (`%APPDATA%\Fortis` on Windows, `~/.local/share/Fortis` elsewhere) —
 models, vector store, uploads, reports, engagement store, and chat history.
 
+---
+## Coursework 2 Deliverables & Demo
+- **Technical Report:** 
+- **YouTube Demonstration Video (max 10 min):** 
+
 ## Quick start
 
 ```powershell
