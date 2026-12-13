@@ -28,6 +28,23 @@ Then in the app: **⚙ Model** → pick a tier (a suggestion is pre-marked for
 your hardware; the ~3.4 GB download happens once) → **+ New engagement** →
 attach a document (📎) → chat.
 
+## Testing, Benchmark & Metrics Dashboard
+1. **Unit & Regression Tests (SOC Brief & CVE Extraction):**
+   ```powershell
+   python -m unittest tests/test_soc_brief.py -v
+   ```
+2. **Offline Desktop Suite:**
+   ```powershell
+   $env:EMBEDDING_BACKEND="hash-stub"; python -m pytest desktop/tests/ -q
+   ```
+3. **Automated Evaluation Benchmark (run while Fortis is open):**
+   ```powershell
+   python tests/eval_harness.py
+   ```
+   Outputs JSON logs and Markdown scorecards to `tests/eval_results/`.
+4. **Visual SOC Metrics Dashboard (while Fortis is running):**
+   Open **`http://127.0.0.1:8757/metrics/dashboard`** in your browser to view reports generated, benchmark queries, CVE grounding / hallucination rate, average response latency, and per-category breakdowns.
+   
 ## Model tiers (Qwen3.5, llama.cpp GGUF, auto-suggested by hardware)
 
 | Tier | Size | Runs on |
@@ -78,7 +95,7 @@ Retrieval quality is tiered via `RAG_LEVEL` (see `.env.example`):
   chat interface (streaming, markdown tables, engagement sidebar, report
   generation from chat).
 
-## Engagements
+## Engagements & Commands
 
 Documents, chat grounding, chat history, and reports are scoped to a
 persistent **engagement** (a client + a piece of work). Create/switch/close
@@ -92,6 +109,9 @@ reopen the app or switch back. **Clear chat** (top bar) deletes the saved
 transcript for the active engagement; uploaded documents and reports are
 kept. Asking for a report in chat ("generate a pdf report") generates the
 real file into the reports folder and replies with a download link.
+
+- **Formal Document Reports:** Asking for a report in chat (`"generate a pdf report"`) generates DOCX/PPTX/PDF deliverables from uploaded engagement documents.
+- **On-Demand SOC Executive Brief:** Typing `generate a soc brief` (or `soc brief`) in chat synthesizes the active investigation transcript and verified CVE records into a `.md` and `.html` SOC handoff brief saved to the reports folder
 
 ## Headless / server mode
 
@@ -115,15 +135,22 @@ there are no telemetry or cloud calls.
 ```
 fortis/
 ├── setup.ps1 / setup.sh       # one-command setup + launch
+├── dataset/
+│   └── cve_dataset.json       # curated local CVE enrichment dataset
 ├── core/                      # RAG backend (lib): ingestion, Chroma, RAG,
 │   │                          # map-reduce analysis, report renderers,
-│   │                          # report intent, engagement/chat store
+│   │                          # cve_lookup, soc_brief, metrics_dashboard
 │   ├── frameworks/            # NIST/OWASP/CIS/… seed corpus + PDF loader
-│   └── reports/               # docx/pptx/pdf renderers + schema
+│   ├── reports/               # docx/pptx/pdf renderers + schema
+│   └── routers/               # FastAPI endpoints (chat, report, upload, engagements)
 ├── engine/                    # llama.cpp runtime, GGUF tiers, hw detection
 ├── server/                    # FastAPI app, UI API, static chat UI
 ├── desktop/app.py             # pywebview launcher
 ├── desktop/tests/             # offline integration suite (no GPU/network)
+├── tests/                     # CW2 enhancement unit tests & eval harness
+│   ├── test_soc_brief.py      # unit/regression tests for SOC brief & CVE lookup
+│   ├── eval_harness.py        # automated multi-category benchmark script
+│   └── eval_results/          # benchmark JSON logs & Markdown scorecards
 ├── training/                  # workshop guides + lab docs
-└── openwebui/                 # Open WebUI container (optional chat UI)
+└── openwebui/
 ```
