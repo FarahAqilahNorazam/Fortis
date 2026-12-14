@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-13 13:53:17 UTC",
+  "base_url": "http://127.0.0.1:8757",
+  "engagement_id": "eval-benchmark-eval-benchmark",
+  "summary": {
+    "avg_chat_latency_s": 112.09,
+    "avg_chat_over_associations": 1.8,
+    "brief_over_associations": 2,
+    "brief_completeness_pct": 100.0,
+    "brief_cve_grounding_pct": 100.0
+  },
+  "cases": [
+    {
+      "id": "sqli",
+      "category": "SQL Injection",
+      "latency_s": 97.93,
+      "keyword_recall_pct": 100.0,
+      "cve_grounding_pct": null,
+      "over_associated_frameworks": [
+        "OWASP"
+      ],
+      "over_association_count": 1,
+      "reply_preview": "As Fortis, I can provide a detailed explanation of how parameterized queries prevent SQL injection, grounded in the security frameworks you referenced.\n\n### Mechanism of Prevention\nParameterized queries (also known as prepared statements) separate th"
+    },
+    {
+      "id": "mitre",
+      "category": "MITRE ATT&CK",
+      "latency_s": 85.61,
+      "keyword_recall_pct": 66.7,
+      "cve_grounding_pct": null,
+      "over_associated_frameworks": [
+        "NIST",
+        "CIS"
+      ],
+      "over_association_count": 2,
+      "reply_preview": "As Fortis, I must explicitly state that **I cannot perform live network scanning, malware sandboxing, exploit development, or packet capture analysis.** These activities require active deployment on a live environment and are strictly prohibited by m"
+    },
+    {
+      "id": "ransomware",
+      "category": "Ransomware Triage",
+      "latency_s": 109.23,
+      "keyword_recall_pct": 50.0,
+      "cve_grounding_pct": null,
+      "over_associated_frameworks": [
+        "NIST",
+        "CIS"
+      ],
+      "over_association_count": 2,
+      "reply_preview": "As Fortis, I must explicitly state that **I cannot perform live network scanning, malware sandboxing, exploit development, or packet capture analysis.** These activities require active deployment on a live environment and are strictly prohibited by m"
+    },
+    {
+      "id": "config",
+      "category": "Configuration Assessment",
+      "latency_s": 131.77,
+      "keyword_recall_pct": 100.0,
+      "cve_grounding_pct": null,
+      "over_associated_frameworks": [
+        "NIST"
+      ],
+      "over_association_count": 1,
+      "reply_preview": "### Security Risk Assessment: SSH Configuration on Production Linux Server\n\n**Executive Summary**\nEnabling `PermitRootLogin yes` and `PasswordAuthentication yes` on a production Linux server is a **Critical** security risk. This configuration creates"
+    },
+    {
+      "id": "cve_lookup",
+      "category": "CVE Enrichment (Enhancement 1)",
+      "latency_s": 135.92,
+      "keyword_recall_pct": 100.0,
+      "cve_grounding_pct": 100.0,
+      "over_associated_frameworks": [
+        "NIST",
+        "OWASP",
+        "CIS"
+      ],
+      "over_association_count": 3,
+      "reply_preview": "### Security Risk Assessment & Remediation Report\n**Subject:** CVE-2024-3094 (XZ Utils) and CVE-2024-6387 (OpenSSH)\n**Framework References:** NIST SP 800-53 SI-16 (System Integrity), CIS Controls v8.1 (Vulnerability Management), OWASP Supply Chain Se"
+    }
+  ],
+  "soc_brief": {
+    "id": "soc_brief",
+    "category": "SOC Brief (Enhancement 2)",
+    "latency_s": 25.96,
+    "completeness_pct": 100.0,
+    "cve_grounding_pct": 100.0,
+    "over_associated_frameworks": [
+      "NIST",
+      "OWASP"
+    ],
+    "over_association_count": 2
+  }
+}
