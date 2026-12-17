@@ -15,7 +15,6 @@ models, vector store, uploads, reports, engagement store, and chat history.
 
 ---
 ## Coursework 2 Deliverables & Demo
-- **Technical Report:** 
 - **YouTube Demonstration Video (max 10 min):** 
 
 ## Quick start
