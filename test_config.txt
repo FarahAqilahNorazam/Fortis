@@ -1,0 +1,5 @@
+Server_Config: Workstation-01
+Password: Password123
+MFA: Disabled
+RDP: Enabled
+Firewall: Off
